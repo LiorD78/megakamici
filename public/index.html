@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Megakámíci na Benecku</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#002c78">
+<meta name="apple-mobile-web-app-title" content="Megakámíci">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Megakámíci na Benecku"><meta property="og:description" content="Chata Poustka, 6. až 13. února 2027"><meta property="og:image" content="https://megakamici.netlify.app/img/nahled.jpg">
+<link rel="preload" as="image" href="/img/klic-visi.webp">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --noc:#0a2f66; --modra:#0e5fb4; --snih:#f2f7fc; --led:#dbe9f6; --inkoust:#0f2338; --tlum:#48607a;
+  --mosaz:#d09a32; --mosaz-tm:#855c0c; --zlata:#ffd98a;
+  --nad:"Barlow Semi Condensed","Arial Narrow",sans-serif;
+  --okraj:clamp(18px,5vw,84px); --lista:92px;
+}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;padding-bottom:calc(var(--lista) + env(safe-area-inset-bottom));background:var(--snih);color:var(--inkoust);font:400 18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--nad);font-weight:700;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(36px,4.8vw,60px)}h3{font-size:25px}
+a{color:var(--modra);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mosaz);outline-offset:3px;border-radius:8px}
+section{padding:clamp(52px,7vw,104px) var(--okraj)}
+.uvod{max-width:60ch;margin-top:12px;color:var(--tlum)}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:14px;background:linear-gradient(#1f7fdb,#0e5fb4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px -6px rgba(14,95,180,.7);color:#fff;font-weight:600;text-decoration:none;transition:transform .12s}
+.tl:hover{background:linear-gradient(#1873cb,#0b539f)}.tl:active{transform:translateY(2px)}
+.tl.sv{background:linear-gradient(#fff,#e3eef8);box-shadow:inset 0 0 0 1px #c3d8ea,0 5px 12px -7px rgba(10,47,102,.5);color:var(--noc)}.tl.sv:hover{background:#fff}
+.rada{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* lišta */
+.lista{position:fixed;z-index:4;inset:auto 0 0;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 -1px 0 rgba(10,47,102,.12)}
+.lista a{display:flex;flex:1;flex-direction:column;align-items:center;gap:3px;padding:3px 2px 5px;border-radius:14px;color:var(--tlum);font:600 15px/1.2 var(--nad);text-decoration:none}
+.lista img{width:52px;height:52px;transition:transform .2s}
+.lista [aria-current]{color:var(--noc)}.lista [aria-current] img{transform:translateY(-5px) scale(1.12);filter:drop-shadow(0 7px 7px rgba(10,47,102,.32))}
+.lista .dom{display:none}
+
+/* úvodní scéna */
+.scena{position:relative;min-height:max(690px,calc(100svh - var(--lista)));padding:calc(20px + env(safe-area-inset-top)) var(--okraj) 0;background:#002c78;color:#fff;overflow:hidden}
+.scena picture img{position:absolute;left:0;bottom:0;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+.scena::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(rgba(242,247,252,0),var(--snih))}
+#snezi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.text{position:relative;z-index:1}
+.znak{width:72px;height:72px;border-radius:50%}
+.scena h1{margin-top:20px;font-size:clamp(84px,24vw,210px);line-height:.84;letter-spacing:-.04em;text-indent:-.035em;text-shadow:0 4px 30px rgba(0,20,70,.35)}
+.kdy{margin-top:18px;font-size:clamp(21px,2.2vw,29px);font-weight:500;line-height:1.35}
+.kdy b{color:var(--zlata);font-weight:600}
+.parta{display:flex;gap:8px;margin-top:16px}.parta li{width:54px;height:54px;border:3px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 5px 14px rgba(0,16,60,.4)}
+
+.hl{display:flex;align-items:center;gap:18px}.hl img{flex:none;width:clamp(76px,9vw,116px);height:auto;filter:drop-shadow(0 12px 14px rgba(10,47,102,.22))}
+
+/* věšák na klíče */
+.vesak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:30px;margin-top:38px}
+.noc{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 0 8px;border:0;background:none;text-align:center}
+.noc::before{content:"";width:calc(100% + 1px);height:34px;background:repeating-linear-gradient(91deg,rgba(60,28,8,.18) 0 2px,transparent 2px 19px,rgba(255,220,170,.10) 19px 21px,transparent 21px 47px),linear-gradient(#b67c46,#8d5727 82%,#643a16);box-shadow:0 9px 14px -6px rgba(30,20,10,.5)}
+li:first-child>.noc::before{border-radius:9px 0 0 9px}li:last-child>.noc::before{border-radius:0 9px 9px 0}
+.hak{position:absolute;z-index:1;top:12px;width:11px;height:36px;border-radius:6px;background:linear-gradient(90deg,#8a5f12,#ffe6a3 45%,#a8741a);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.klic{position:relative;width:clamp(68px,19vw,112px);aspect-ratio:300/571;margin-top:3px;transform-origin:50% 3%;filter:drop-shadow(5px 10px 7px rgba(30,30,40,.28))}
+.klic>img{position:absolute;inset:0;width:100%;height:100%}
+.klic .oko{position:absolute;left:8.5%;top:4.4%;display:grid;place-items:center;width:83%;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.volno{filter:none}.volno>img{filter:grayscale(1) brightness(1.25);opacity:.34}
+.volno .oko{color:var(--modra);font:600 38px/1 var(--nad)}
+.noc:hover .klic,.cvak{animation:houp .9s ease}
+.noc b{margin-top:10px;font:700 21px/1.2 var(--nad)}.noc small{font-size:17px;line-height:1.3;color:var(--tlum)}
+.noc.ma small{color:var(--mosaz-tm);font-weight:600}
+.noc.dnes b{padding:2px 10px;border-radius:8px;background:var(--noc);color:#fff}
+@keyframes houp{20%{transform:rotate(9deg)}45%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}}
+.ksicht{display:block;width:100%;height:100%;object-fit:cover}
+.ini{display:grid;place-items:center;width:100%;height:100%;background:var(--modra);color:#fff;font:700 22px/1 var(--nad)}
+
+.ferovka{display:grid;grid-template-columns:minmax(0,1fr);gap:32px clamp(36px,6vw,110px);margin-top:56px;align-items:center}
+.stav{display:grid;gap:14px}
+.stav li{display:grid;grid-template-columns:56px minmax(0,1fr) 1.5em;grid-template-areas:"f j n" "f t n";align-items:center;gap:4px 14px}
+.stav .f{grid-area:f;width:56px;height:56px;border-radius:50%;overflow:hidden}
+.stav b{grid-area:j;font:700 21px/1.1 var(--nad)}.stav output{grid-area:n;font:700 34px/1 var(--nad);text-align:right}
+.tecky{grid-area:t;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.tecky i{height:16px;border-radius:4px;background:var(--led)}
+.z{background:linear-gradient(#3d9bee,#0e5fb4)!important}.b{background:linear-gradient(#ffdf94,#c98f22)!important}
+.verdikt p+p{margin-top:12px}#verdikt{font:600 clamp(23px,2.3vw,30px)/1.3 var(--nad)}
+.kl{display:inline-block;width:.85em;height:.85em;border-radius:4px;vertical-align:-.08em}
+
+/* chata v řezu */
+.chata{background:linear-gradient(var(--snih),#c5ddf3 30%,#c5ddf3 72%,var(--snih))}
+.dvoj{display:grid;grid-template-columns:minmax(0,1fr);gap:44px clamp(36px,6vw,110px);margin-top:36px;align-items:center}
+.strecha{display:block;width:100%;height:auto;margin-bottom:-2px;filter:drop-shadow(0 12px 10px rgba(10,47,102,.18))}
+.patra{margin:0 5%;border:6px solid #54301a;border-top:0;background:#fff;box-shadow:0 26px 40px -20px rgba(10,47,102,.5)}
+.patra>li{display:flex;align-items:center;gap:16px;padding:16px}.patra>li+li{border-top:6px solid #54301a}
+.patra img{flex:none;width:84px}
+.patra .suteren{background:#e4e9ee}
+.patra .pokoje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;align-items:stretch}
+.pokoje div{padding:16px}.pokoje img{margin-bottom:10px}.pokoje .ajn{border-left:6px solid #54301a;background:linear-gradient(#fff1c9,#ffe09a)}
+.patra h3{font-size:23px}.patra p{font-size:17px;line-height:1.42;margin-top:4px}
+dl{display:grid;gap:26px}dl .r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 18px;align-items:start}dl .r img{width:72px;grid-row:1/3}
+dt{font:700 24px/1.15 var(--nad)}dd{margin-top:3px;max-width:56ch}
+
+/* počasí */
+.pocasi{position:relative;background:linear-gradient(100deg,rgba(3,34,92,.9),rgba(3,44,118,.55)),url(/img/hory.webp) center/cover #07397f;color:#fff}.pocasi .uvod{color:#dcebfa}
+.ted{display:flex;flex-wrap:wrap;gap:14px 56px;margin-top:30px}.ted b{display:block;font:700 clamp(58px,9vw,112px)/.95 var(--nad);letter-spacing:-.03em}
+.dny{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:22px 14px;margin-top:32px}.dny b{display:block;font:700 23px/1.2 var(--nad)}
+
+/* hory */
+.hory{display:grid;gap:52px clamp(36px,5vw,84px);margin-top:44px}
+.hory .ik{width:120px;margin-bottom:14px;filter:drop-shadow(0 12px 14px rgba(10,47,102,.22))}.hory h3{font-size:32px;margin-bottom:8px}
+.hory li{padding:13px 0;border-bottom:1px solid #c5d6e5}.hory li:last-child{border:0}.hory li b{font-weight:600}
+.hory .cena{display:flex;justify-content:space-between;gap:16px}.hory .cena b{font:700 22px/1.3 var(--nad)}
+.tel{white-space:nowrap}
+
+.spolu{display:grid;gap:clamp(52px,7vw,104px) clamp(36px,6vw,110px)}
+.dluhy{margin-top:26px;font:600 clamp(24px,2.8vw,34px)/1.3 var(--nad)}.dluhy li+li{margin-top:6px}
+.balit{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:22px 14px;margin-top:28px}
+.balit label{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:600 18px/1.2 var(--nad);cursor:pointer}
+.balit img{width:104px;transition:filter .2s,opacity .2s,transform .2s}
+.balit input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.balit label:active img{transform:scale(.93)}
+.balit :checked~img{filter:grayscale(1);opacity:.4}.balit :checked~span{color:var(--tlum)}
+.balit label::after{content:"";position:absolute;top:26px;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--modra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center/34px no-repeat;transform:scale(0);transition:transform .22s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
+.balit label:has(:checked)::after{transform:none}.balit label:has(:focus-visible){outline:3px solid var(--mosaz);outline-offset:4px;border-radius:14px}
+footer{padding:26px var(--okraj) 30px;color:var(--tlum);font-size:17px}
+
+/* výběr na noc */
+dialog{width:min(560px,100%);max-width:none;max-height:92svh;margin:auto auto 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;background:#fff;color:var(--inkoust);overflow:auto}
+dialog::backdrop{background:rgba(3,24,62,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+dialog[open]{animation:vyjed .28s cubic-bezier(.2,.9,.3,1)}@keyframes vyjed{from{transform:translateY(60px);opacity:0}}
+dialog h3{font-size:29px}.kdo{display:grid;gap:8px;margin-top:20px}
+.kdo button{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:16px;width:100%;padding:8px 18px 8px 8px;border:0;border-radius:18px;background:var(--snih);text-align:left}
+.kdo button:hover{background:var(--led)}.kdo [aria-pressed=true]{background:linear-gradient(#fff1c9,#ffe09a)}
+.kdo .f{width:62px;height:62px;border-radius:50%;overflow:hidden}.kdo b{font:700 24px/1.1 var(--nad)}.kdo small{font-size:17px;color:var(--tlum)}.kdo [aria-pressed=true] small{color:var(--inkoust)}
+#hlaska{position:fixed;left:50%;bottom:calc(var(--lista) + 16px + env(safe-area-inset-bottom));z-index:5;width:max-content;max-width:calc(100% - 32px);padding:14px 22px;border-radius:14px;background:var(--inkoust);color:#fff;font-weight:500;transform:translate(-50%,30px);opacity:0;visibility:hidden;transition:.25s}
+#hlaska.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(max-width:379px){.klic{width:62px}.noc b{font-size:19px}.hl{gap:12px}h2{font-size:32px}.hl img{width:64px}}
+@media(min-width:700px){.hory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){
+  :root{--lista:0px}html{scroll-padding-top:92px}
+  .lista{position:sticky;inset:0 0 auto;justify-content:flex-end;gap:6px;padding:8px var(--okraj);box-shadow:0 1px 0 rgba(10,47,102,.12)}
+  .lista a{flex:none;flex-direction:row;gap:12px;padding:6px 18px 6px 8px;font-size:20px}.lista [aria-current]{background:#fff;box-shadow:inset 0 0 0 1px #c3d8ea}.lista [aria-current] img{transform:none;filter:none}
+  .lista .dom{display:flex;margin-right:auto;color:var(--noc);font-size:24px}.lista .dom img{border-radius:50%}
+  .scena{min-height:min(calc(100svh - 80px),56.25vw);padding-top:clamp(36px,7vh,84px)}.scena .znak{display:none}
+  .scena picture img{height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask:none;mask:none}.scena h1{margin:0}
+  .parta{margin-top:26px}.parta li{width:76px;height:76px}
+  .vesak{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .ferovka,.dvoj{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.spolu{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .patra img{width:104px}.balit{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.balit img{width:124px}.balit label::after{top:36px}
+  .stav li{grid-template-columns:64px 5.4em minmax(0,1fr) 1.5em;grid-template-areas:"f j t n"}.stav .f{width:64px;height:64px}.stav b{font-size:24px}.tecky i{height:26px}
+  dialog{margin:auto;border-radius:28px;padding:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="lista" aria-label="Hlavní"><a class="dom" href="#top"><img src="/icon-192.png" alt="" width="52" height="52">Megakámíci</a><a href="#ajnclik"><img src="/img/klic.webp" alt="" width="52" height="52">Ajnclík</a><a href="#chata"><img src="/img/chata.webp" alt="" width="52" height="52">Chata</a><a href="#hory"><img src="/img/lyze.webp" alt="" width="52" height="52">Hory</a><a href="#penize"><img src="/img/mince.webp" alt="" width="52" height="52">Peníze</a><a href="#balit"><img src="/img/batoh.webp" alt="" width="52" height="52">Balení</a></nav>
+<header class="scena" id="top">
+  <picture><source media="(min-width:900px)" srcset="/img/scena.webp" width="2200" height="1238"><img src="/img/scena-mobil.webp" alt="Zasněžená chata za soumraku, před ní pět párů lyží" width="900" height="1296" fetchpriority="high"></picture>
+  <canvas id="snezi" aria-hidden="true"></canvas>
+  <div class="text"><img class="znak" src="/icon-192.png" alt="Megakámíci" width="72" height="72">
+  <h1>Benecko</h1>
+  <p class="kdy">Chata Poustka, 6. až 13. února 2027<br><b id="odpocet"></b></p>
+  <ul class="parta" id="parta"></ul></div>
+</header>
+<main>
+<section id="ajnclik">
+  <div class="hl"><h2>Kdo má kdy ajnclík</h2></div>
+  <p class="uvod">Na Poustce je jen jeden na noc: menší ložnice v patře. Ostatní čtyři spí ve velké. Ťukni na noc a vyber, komu patří klíč.</p>
+  <ol class="vesak" id="vesak"></ol>
+  <div class="ferovka">
+    <ul class="stav" id="stav"></ul>
+    <div class="verdikt"><p id="verdikt" aria-live="polite"></p><p><span class="kl z"></span> Znojmo &nbsp; <span class="kl b"></span> Benecko. Jeden dílek je jedna noc s ajnclíkem.</p><div class="rada"><button class="tl" id="rozdel" type="button">Rozdělit volné noci podle férovky</button></div></div>
+  </div>
+</section>
+
+<section class="chata" id="chata">
+  <h2>Chata Poustka</h2>
+  <div class="dvoj">
+    <div>
+      <svg class="strecha" viewBox="0 0 600 150" aria-hidden="true"><path fill="#7b5a48" d="M438 22h44v66h-44z"/><path fill="#fff" d="M432 14q28-14 56 0v14h-56z"/><path fill="#6b3f22" d="M300 48 570 150H30z"/><path fill="#fff" d="M300 6q8 0 18 5l270 108q14 8 9 20-6 12-22 7L300 52 25 146q-16 5-22-7-5-12 9-20L282 11q10-5 18-5z"/><path fill="#d3e4f3" d="M300 52 575 146q-10 4-22 0L300 62 47 146q-12 4-22 0z"/></svg>
+      <ul class="patra">
+        <li class="pokoje"><div><img src="/img/postele.webp" alt="" width="288" height="288" loading="lazy"><h3>Velká ložnice</h3><p>Manželská postel a dvě samostatné, tedy čtyři místa.</p></div><div class="ajn"><img src="/img/postel.webp" alt="" width="288" height="288" loading="lazy"><h3>Ajnclík</h3><p>Manželská postel jen pro jednoho. Nad ní je v podkroví ještě futon.</p></div></li>
+        <li><img src="/img/krb.webp" alt="" width="288" height="288" loading="lazy"><div><h3>Přízemí</h3><p>Obývák s krbem a gaučem, kuchyň s myčkou, sprcha. Záchod je tady i v patře.</p></div></li>
+        <li class="suteren"><img src="/img/sauna.webp" alt="" width="288" height="288" loading="lazy"><div><h3>Suterén</h3><p>Finská sauna, odpočívárna a druhá sprcha.</p></div></li>
+      </ul>
+    </div>
+    <dl>
+      <div class="r"><img src="/img/klic.webp" alt="" width="288" height="288" loading="lazy"><dt>Příjezd a odjezd</dt><dd>Sobota 6. února od 15:00, sobota 13. února do 10:00.</dd></div>
+      <div class="r"><img src="/img/cil.webp" alt="" width="288" height="288" loading="lazy"><dt>Kam jedeme</dt><dd>Rychlov 31, 514 01 Benecko. U chaty zaparkuje jedno auto, další místa jsou přes silnici.</dd></div>
+      <div class="r"><img src="/img/retezy.webp" alt="" width="288" height="288" loading="lazy"><dt>Cesta v zimě</dt><dd>Autem se dá až k chatě, ale můžou být potřeba řetězy.</dd></div>
+      <div class="r"><img src="/img/mince.webp" alt="" width="288" height="288" loading="lazy"><dt>Co se doplácí</dt><dd>Elektřina podle spotřeby a místní poplatek 30 Kč na osobu a noc, za všech pět dohromady 1 050 Kč.</dd></div>
+      <div class="rada"><a class="tl" href="https://waze.com/ul?ll=50.66104,15.54099&amp;navigate=yes">Navigovat ve Waze</a><a class="tl sv" href="https://mapy.com/zakladni?q=50.66104N%2C%2015.54099E">Mapy.com</a><a class="tl sv" href="https://www.e-chalupy.cz/benecko-ubytovani-rychlov-chata-poustka-o5822">Fotky a majitel</a></div>
+    </dl>
+  </div>
+</section>
+
+<section class="pocasi" id="pocasi">
+  <h2>Sníh a počasí</h2>
+  <div class="ted" id="ted"></div>
+  <p class="uvod" id="wxt">Načítám počasí na Benecku.</p>
+  <ol class="dny" id="dny"></ol>
+  <div class="rada"><a class="tl sv" href="https://www.benecko.info/jak-to-u-nas-frci-3/">Co jede na Benecku</a><a class="tl sv" href="https://www.bilestopy.com/cs?as=area_wJAm9FFESlKp1UJREStcZw&amp;lat=50.66581&amp;lng=15.54593&amp;z=13.57&amp;bearing=0&amp;pitch=0">Upravené běžecké stopy</a></div>
+</section>
+
+<section id="hory">
+  <h2>Co na horách</h2>
+  <div class="hory">
+    <div><img class="ik" src="/img/lyze.webp" alt="" width="288" height="288" loading="lazy"><h3>Sjezdovky</h3><ul>
+      <li>Jezdí se denně 9–17, večer 19–21 na Kejnosu a HSK. Od chaty je to asi kilometr.</li>
+      <li class="cena"><span>Celý den</span><b>740 Kč</b></li><li class="cena"><span>Večer</span><b>390 Kč</b></li><li class="cena"><span>5 dní ze 7, i večer</span><b>3 580 Kč</b></li>
+      <li>Ceny platí při nákupu <a href="https://benecko.eskipass.cz/">na eskipass.cz</a>, na pokladně je to asi o desetinu víc.</li></ul></div>
+    <div><img class="ik" src="/img/bezky.webp" alt="" width="288" height="288" loading="lazy"><h3>Běžky</h3><ul>
+      <li class="cena"><span>Benecko – Rovinka</span><b>3 km</b></li><li class="cena"><span>Rovinka – Žalý</span><b>4 km</b></li><li class="cena"><span>Benecko – Horní Mísečky</span><b>9 km</b></li>
+      <li>Půjčovna <b>Husky</b>, <a class="tel" href="tel:+420605598388">605 598 388</a></li><li>Půjčovna <b>Miraski</b>, <a class="tel" href="tel:+420732619860">732 619 860</a></li></ul></div>
+    <div><img class="ik" src="/img/pivo.webp" alt="" width="288" height="288" loading="lazy"><h3>Hospody</h3><ul>
+      <li><b>Hančova bouda</b>, Benecko 32, <a class="tel" href="tel:+420734667041">734 667 041</a></li>
+      <li><b>Skalka</b>, Benecko 196, <a class="tel" href="tel:+420602293398">602 293 398</a></li>
+      <li><b>TOP Benecko</b>, Štěpanická Lhota 12, <a class="tel" href="tel:+420232000808">232 000 808</a></li>
+      <li><b>Möhwaldova bouda</b>, Žalý 7, <a class="tel" href="tel:+420481582582">481 582 582</a></li></ul></div>
+  </div>
+</section>
+
+<section class="spolu">
+  <div id="penize"><div class="hl"><img src="/img/mince.webp" alt="" width="288" height="288" loading="lazy"><h2>Kdo komu dluží</h2></div>
+    <ul class="dluhy" id="dluhy"><li>Načítám Settle Up.</li></ul><p class="uvod" id="penizeT"></p></div>
+  <div id="balit"><div class="hl"><img src="/img/batoh.webp" alt="" width="288" height="288" loading="lazy"><h2>Co s sebou</h2></div>
+    <p class="uvod">Co máš v batohu, na to ťukni. <span id="sbaleno" aria-live="polite"></span></p><ul class="balit" id="seznam"></ul></div>
+</section>
+</main>
+<footer>Údaje o chatě, ceny skipasů a telefony jsou ověřené 28. prosince 2026.</footer>
+<dialog id="vyber" aria-labelledby="vyberH"><h3 id="vyberH"></h3><div class="kdo" id="kdo"></div><div class="rada"><button class="tl sv" type="button" id="zavri">Zavřít</button></div></dialog>
+<div id="hlaska" role="status"></div>
+<script>
+"use strict";
+{
+const $=s=>document.querySelector(s),TRIP="benecko-2027";
+const API="https://wuswoaicjtuodzmrjwgf.supabase.co/rest/v1/",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1c3dvYWljanR1b2R6bXJqd2dmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMjM5ODIsImV4cCI6MjA5Mjc5OTk4Mn0.6b3t8gQI82XuDFXMGUmQNVYy9hjoGXugSdv0YdQehhk";
+const PARTA=[["lior","Lior","L"],["od","O.D.","OD"],["prema","Přéma","P"],["jirka","Jirka","J"],["cvandoch","Čvanďoch","Č"]].map(([id,jm,ini])=>({id,jm,ini}));
+const NOCI=["2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-02-10","2027-02-11","2027-02-12"];
+const DNY=["ne","po","út","st","čt","pá","so"],Z=["z neděle","z pondělí","z úterý","ze středy","ze čtvrtka","z pátku","ze soboty"],NA=["neděli","pondělí","úterý","středu","čtvrtek","pátek","sobotu"];
+const den=s=>new Date(s+"T12:00"),posun=(s,n)=>{const d=den(s);d.setDate(d.getDate()+n);return iso(d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dnes=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Prague"}).format(new Date());
+const noci=n=>n+(n===1?" noc":n>1&&n<5?" noci":" nocí"),dni=n=>n+(n===1?" den":n>1&&n<5?" dny":" dní");
+const jmena=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" a "+a.at(-1);
+const uloz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},nacti=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}};
+const rest=async(cesta,o={})=>{const r=await fetch(API+cesta,{...o,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",...o.headers}});if(!r.ok)throw Error(r.status);return r.status===204||r.status===201?null:r.json()};
+let hlT;const hlas=t=>{const h=$("#hlaska");h.textContent=t;h.classList.add("on");clearTimeout(hlT);hlT=setTimeout(()=>h.classList.remove("on"),3800)};
+
+// odpočet
+{const d=dnes(),zb=Math.round((den(NOCI[0])-den(d))/864e5),o=$("#odpocet");
+ o.textContent=zb>1?`Jedeme za ${dni(zb)}`:zb===1?"Jedeme zítra":zb===0?"Jedeme dnes, chata je od 15:00":zb>-7?`Dnes je ${1-zb}. den`:zb===-7?"Dnes do 10:00 ven z chaty":"Bylo to v únoru 2027"}
+
+// fotky a ajnclíky
+let foto=nacti("mk_avatars",{}),radky=nacti("mk_ajn",null),pise=0;
+const oblicej=id=>{const p=PARTA.find(x=>x.id===id),f=foto[id];if(typeof f==="string"&&f.startsWith("data:image/")){const i=new Image;i.src=f;i.alt="";i.className="ksicht";return i}const s=document.createElement("span");s.className="ini";s.textContent=p.ini;return s};
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const drzi=n=>radky?.find(r=>r.trip===TRIP&&r.night===n)?.member;
+const pocet=(id,trip)=>(radky||[]).filter(r=>r.member===id&&(!trip||r.trip===trip)).length;
+const KLIC='<img src="/img/klic-visi.webp" alt="">';
+let cvakni=null;
+function kresli(){
+  const v=$("#vesak"),fok=document.activeElement?.dataset?.noc,t=dnes();v.textContent="";
+  NOCI.forEach(n=>{const li=el("li"),b=el("button","noc"+(drzi(n)?" ma":"")),id=drzi(n),d=den(n),p=PARTA.find(x=>x.id===id);b.type="button";b.dataset.noc=n;b.disabled=!radky;if(n===t)b.classList.add("dnes");
+    const k=el("span","klic"+(id?"":" volno")),o=el("span","oko");if(id)o.append(oblicej(id));else o.textContent="+";k.append(o);k.insertAdjacentHTML("beforeend",KLIC);if(cvakni===n)k.classList.add("cvak");
+    b.append(el("span","hak"),k,el("b","",`${DNY[d.getDay()]} ${d.getDate()}. ${d.getMonth()+1}.`),el("small","",p?p.jm:"volno"));b.onclick=()=>otevri(n);li.append(b);v.append(li)});
+  cvakni=null;if(fok)$(`[data-noc="${fok}"]`)?.focus({preventScroll:true});
+  const pa=$("#parta");pa.textContent="";PARTA.forEach(p=>{const li=el("li");li.append(oblicej(p.id));li.title=p.jm;pa.append(li)});
+  const s=$("#stav");s.textContent="";
+  PARTA.forEach(p=>{const z=pocet(p.id,"znojmo-2026"),b=pocet(p.id,TRIP),li=el("li"),f=el("span","f"),te=el("span","tecky");f.append(oblicej(p.id));te.setAttribute("aria-hidden","true");for(let i=0;i<14;i++)te.append(el("i",i<z?"z":i<z+b?"b":""));
+    const o=el("output","",radky?z+b:"");o.setAttribute("aria-label",`Znojmo ${noci(z)}, Benecko ${noci(b)}`);li.append(f,el("b","",p.jm),te,o);s.append(li)});
+  const volne=NOCI.filter(n=>!drzi(n)),c=PARTA.map(p=>pocet(p.id)),min=Math.min(...c),max=Math.max(...c),kdo=PARTA.filter((p,i)=>c[i]===min).map(p=>p.jm);
+  $("#rozdel").hidden=!radky||!volne.length;
+  $("#verdikt").textContent=!radky?"Ajnclíky se nepovedlo načíst. Zkontroluj připojení.":min===max?`Všichni máte stejně, ${noci(min)}.`:kdo.length===1&&volne.length&&max-min===volne.length?`Největší nárok má ${kdo[0]}, zatím ${noci(min)}. Když dostane všechny volné noci, budete na tom všichni stejně: ${noci(max)}.`:`Největší nárok ${kdo.length>1?"mají":"má"} ${jmena(kdo)}, zatím ${noci(min)}.`;
+}
+const dlg=$("#vyber");
+function otevri(n){const d=den(n),z=den(posun(n,1)),k=$("#kdo");$("#vyberH").textContent=`Noc ${Z[d.getDay()]} ${d.getDate()}. na ${NA[z.getDay()]} ${z.getDate()}. února`;k.textContent="";
+  PARTA.forEach(p=>{const b=el("button"),f=el("span","f"),ma=drzi(n)===p.id;f.append(oblicej(p.id));b.type="button";b.setAttribute("aria-pressed",ma);b.append(f,el("b","",p.jm),el("small","",ma?"vrátit klíč":"zatím "+noci(pocet(p.id))));b.onclick=()=>{dlg.close();zapis([[n,ma?null:p.id]])};k.append(b)});dlg.showModal()}
+$("#zavri").onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+async function zapis(zm){const pred=radky;pise++;
+  radky=radky.filter(r=>!(r.trip===TRIP&&zm.some(([n])=>n===r.night))).concat(zm.filter(z=>z[1]).map(([night,member])=>({trip:TRIP,night,member})));if(zm.length===1&&zm[0][1])cvakni=zm[0][0];kresli();
+  try{await rest(`mega_ajnclik?trip=eq.${TRIP}&night=in.(${zm.map(z=>z[0])})`,{method:"DELETE"});
+    const nove=zm.filter(z=>z[1]).map(([night,member])=>({trip:TRIP,night,member}));if(nove.length)await rest("mega_ajnclik",{method:"POST",body:JSON.stringify(nove),headers:{Prefer:"return=minimal"}});
+    uloz("mk_ajn",radky);const p=PARTA.find(x=>x.id===zm[0][1]);hlas(zm.length>1?"Volné noci jsou rozdělené":p?`${p.jm} má klíč`:"Noc je zase volná")}
+  catch{radky=pred;kresli();hlas("Neuložilo se. Zkus to znovu, až budeš mít signál.")}
+  finally{pise--;nactiAjn()}}
+$("#rozdel").onclick=()=>{const c=Object.fromEntries(PARTA.map(p=>[p.id,pocet(p.id)]));zapis(NOCI.filter(n=>!drzi(n)).map(n=>{const id=PARTA.reduce((a,p)=>c[p.id]<c[a]?p.id:a,PARTA[0].id);c[id]++;return[n,id]}))};
+async function nactiAjn(){if(pise)return;try{const r=await rest("mega_ajnclik?select=trip,night,member&order=night");if(pise||JSON.stringify(r)===JSON.stringify(radky))return;radky=r;uloz("mk_ajn",r);kresli()}catch{if(!radky)kresli()}}
+async function nactiFoto(){try{(await rest("znojmo_avatars?select=voter,photo")).forEach(r=>foto[r.voter]=r.photo);uloz("mk_avatars",foto);kresli()}catch{}}
+kresli();nactiAjn();nactiFoto();
+setInterval(()=>{if(!document.hidden)nactiAjn()},20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)nactiAjn()});
+
+// počasí: Open-Meteo vidí 16 dní dopředu
+const STAV=c=>c===0?"jasno":c<3?"polojasno":c===3?"zataženo":c<50?"mlha":c<68?"déšť":c<78?"sněžení":c<83?"přeháňky":c<87?"sněhové přeháňky":"bouřky";
+(async()=>{const t=dnes(),kon=posun(NOCI[6],1),od=t>NOCI[0]?t:NOCI[0],lim=posun(t,15),dok=lim<kon?lim:kon,vidi=od<=dok;
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=50.66104&longitude=15.54099&elevation=800&current=temperature_2m,weather_code,snow_depth&timezone=Europe%2FPrague${vidi?`&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&start_date=${od}&end_date=${dok}`:""}`);if(!r.ok)throw 0;const d=await r.json(),c=d.current;
+    const kus=(b,s)=>{const e=el("div");e.append(el("b","",b),s);$("#ted").append(e)};kus(Math.round(c.temperature_2m)+" °C",`teď u chaty, ${STAV(c.weather_code)}`);if(c.snow_depth!=null)kus(Math.round(c.snow_depth*100)+" cm","sněhu podle modelu");
+    $("#wxt").textContent=t>kon?"":!vidi?`Předpověď na náš týden se tu ukáže ${den(posun(NOCI[0],-15)).getDate()}.\u00a0ledna.`:dok<kon?"Další dny přibudou, jak se bude termín blížit.":"";
+    if(vidi)d.daily.time.forEach((x,i)=>{const li=el("li"),q=den(x),s=d.daily.snowfall_sum[i];li.append(el("b","",`${DNY[q.getDay()]} ${q.getDate()}. ${q.getMonth()+1}.`),`${Math.round(d.daily.temperature_2m_min[i])} až ${Math.round(d.daily.temperature_2m_max[i])} °C`,el("br"),STAV(d.daily.weather_code[i])+(s>=1?`, ${Math.round(s)} cm sněhu`:""));$("#dny").append(li)})}
+  catch{$("#wxt").textContent="Počasí se teď nepovedlo načíst. Co je na svahu, ukazují odkazy níž."}})();
+
+// Settle Up
+const KOMU={Lior:"Liorovi","Přéma":"Přémovi",Jirka:"Jirkovi","Čvanďoch":"Čvanďochovi"};
+(async()=>{const ul=$("#dluhy");try{const d=await(await fetch("/api/settleup")).json();if(!d.ok)throw 0;const kc=n=>Math.round(n).toLocaleString("cs-CZ")+" Kč",dl=d.debts.filter(x=>x.amount>=1);ul.textContent="";
+    if(!dl.length)ul.append(el("li","","Nikdo nikomu nic, jste vyrovnaní."));dl.forEach(x=>ul.append(el("li","",`${d.members[x.from]} dluží ${KOMU[d.members[x.to]]||d.members[x.to]} ${kc(x.amount)}`)));
+    $("#penizeT").textContent=`Bere se ze skupiny „${d.group}“ v Settle Up. Celkem je v ní utraceno ${kc(d.spent)}.`}
+  catch{ul.textContent="";ul.append(el("li","","Settle Up teď neodpovídá. Zkus to za chvíli."))}})();
+
+// balení
+{const V=[["lyze","Lyže nebo běžky"],["retezy","Řetězy do auta"],["backory","Přezůvky"],["rucnik","Ručník do sauny"],["celovka","Čelovka"],["nabijecka","Nabíječka"],["pivo","Půllitr"]],m=nacti("mk_balit_27",[]);
+ const pis=()=>$("#sbaleno").textContent=m.length===V.length?"Máš všechno.":m.length?`Sbaleno ${m.length} ze ${V.length}.`:"";
+ V.forEach(([k,v])=>{const li=el("li"),l=el("label"),i=el("input"),o=el("img");o.src=`/img/${k}.webp`;o.alt="";o.width=o.height=288;o.loading="lazy";i.type="checkbox";i.checked=m.includes(k);i.onchange=()=>{const x=m.indexOf(k);i.checked?x<0&&m.push(k):x>=0&&m.splice(x,1);uloz("mk_balit_27",m);pis()};l.append(i,o,el("span","",v));li.append(l);$("#seznam").append(li)});pis()}
+// lišta zvýrazní, kde zrovna jsi
+{const od=[...document.querySelectorAll(".lista a:not(.dom)")].map(a=>[a,$(a.getAttribute("href")==="#hory"?"#pocasi":a.getAttribute("href"))]);let ceka=0;const kde=()=>{ceka=0;const y=innerHeight*.45,konec=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let akt=null;od.forEach(x=>{if(x[1].getBoundingClientRect().top<=y)akt=x});if(akt&&akt[1].id==="balit"&&od[3][1].getBoundingClientRect().top===akt[1].getBoundingClientRect().top&&!konec)akt=od[3];od.forEach(x=>x===akt?x[0].setAttribute("aria-current","true"):x[0].removeAttribute("aria-current"))};
+ addEventListener("scroll",()=>{if(!ceka)ceka=requestAnimationFrame(kde)},{passive:true});addEventListener("resize",kde);kde()}
+// sněžení jen v úvodu a jen když je vidět
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const c=$("#snezi"),x=c.getContext("2d");let w,h,v=[],vid=false,bezi=false,t0=0;
+ const mer=()=>{const q=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*q;c.height=h*q;x.setTransform(q,0,0,q,0,0);v=Array.from({length:Math.round(Math.min(w/9,110))},()=>({x:Math.random()*w,y:Math.random()*h,r:.8+Math.random()*2.4,f:Math.random()*6.3}))};
+ const krok=t=>{if(!vid||document.hidden){bezi=false;t0=0;return}const d=Math.min((t-(t0||t))/1000,.05);t0=t;x.clearRect(0,0,w,h);x.fillStyle="#fff";v.forEach(o=>{o.y+=(14+o.r*13)*d;o.x+=Math.sin(t/1700+o.f)*9*d;if(o.y>h+4){o.y=-4;o.x=Math.random()*w}x.globalAlpha=.35+o.r*.2;x.beginPath();x.arc(o.x,o.y,o.r,0,6.3);x.fill()});requestAnimationFrame(krok)};
+ const jed=()=>{if(vid&&!bezi&&!document.hidden){bezi=true;requestAnimationFrame(krok)}};mer();let sir=innerWidth;addEventListener("resize",()=>{if(innerWidth!==sir){sir=innerWidth;mer()}});new IntersectionObserver(e=>{vid=e.at(-1).isIntersecting;jed()}).observe(c);document.addEventListener("visibilitychange",jed)}
+// letní verze si tu zaregistrovala upozornění, tohle je odhlásí
+navigator.serviceWorker?.getRegistrations().then(r=>r.forEach(x=>x.update())).catch(()=>{});
+}
+</script>
+</body>
+</html>

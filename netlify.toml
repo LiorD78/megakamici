@@ -1,17 +1,11 @@
 [build]
-  command = "mkdir -p dist && for f in index.html sw.js manifest.json icon-192.png icon-512.png; do curl -sSL \"https://wuswoaicjtuodzmrjwgf.supabase.co/storage/v1/object/public/site/$f\" -o \"dist/$f\"; done"
-  publish = "dist"
+  publish = "public"
 
 [functions]
   directory = "netlify/functions"
 
 [[headers]]
   for = "/sw.js"
-  [headers.values]
-    Cache-Control = "no-cache"
-
-[[headers]]
-  for = "/manifest.json"
   [headers.values]
     Cache-Control = "no-cache"
 
